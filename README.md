@@ -81,14 +81,6 @@ Fora de produção, a barra de navegação tem o menu "Ferramentas":
 
 As duas primeiras abrem em outra aba. Com `APP_ENV=production` essas páginas não existem.
 
-### Pix falso ou Pix da API
-
-Na tela do pagamento, o sistema confere o código Pix:
-
-- Pix falso (simulador): o código começa com `PIX-SIMULADO-` e não é um BR Code, então não pode ser pago em nenhum banco. Só nesse caso aparecem os botões de simulação.
-- Pix real da API: o código segue o padrão BR Code do Banco Central (formato EMV, domínio `br.gov.bcb.pix` e CRC16 correto). O sistema não deixa aprovar esse pagamento manualmente.
-- Pix inválido: qualquer outro texto, inclusive um BR Code com o CRC alterado.
-
 ## Repasse para as ONGs
 
 Cada ONG tem um `asaas_wallet_id`, o identificador da carteira dela no Asaas. Quando a doação é criada, a cobrança vai com um split: o Asaas recebe o pagamento e já transfere a parte da ONG para essa carteira. O dinheiro não passa pela conta da plataforma.
