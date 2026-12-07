@@ -228,25 +228,7 @@ Se um webhook se perder, a tela da doação consulta o provedor periodicamente e
 - **Painel de logs (`/dev/logs`):** ambiente, doações e pedidos, webhooks, histórico de status e o `laravel.log`, atualizados a cada 3 segundos.
 - **Verificação do Pix:** `PixPayload` lê o código no formato EMV, confere o domínio `br.gov.bcb.pix` e recalcula o CRC16-CCITT. Assim a tela sabe se o Pix é falso (simulador), real (API) ou adulterado.
 
-## 9. O que foi completado em relação à base
-
-A base em Laravel trazia catálogo, carrinho, pedido e pagamento simulado. Foram acrescentados:
-
-- Plataforma de doações para ONGs, com meta, valor arrecadado e repasse por split do Asaas.
-- Escolha entre Pix e cartão, com QR Code e código copia e cola.
-- Adaptador do Asaas e contrato de provedor ampliado.
-- Webhook autenticado com idempotência e histórico de status.
-- Consulta ao provedor com atualização automática da tela.
-- API REST para uso no Postman, incluindo ONGs e doações.
-- Chamada ao provedor fora da transação do banco e tratamento de falhas.
-- Testes automatizados.
-- No modo loja: "Adicionar ao carrinho" sem sair da página, "Comprar agora" direto para o checkout e busca de produtos com fotos.
-- Situação do pagamento detalhada no banco e na tela da doação.
-- Verificação de Pix falso ou real e página de testes no navegador.
-- Painel de logs.
-- HTTPS documentado.
-
-## 10. Como demonstrar
+## 09. Como demonstrar
 
 1. Na página inicial, escolha uma ONG e faça uma doação por Pix.
 2. Mostre a carteira do repasse e o Pix falso (simulador) na tela da doação.
@@ -259,7 +241,7 @@ A base em Laravel trazia catálogo, carrinho, pedido e pagamento simulado. Foram
 9. Troque para o **modo loja** e faça uma compra pelo carrinho.
 10. Rode `php artisan test`.
 
-## 11. Limitações
+## 10. Limitações
 
 - O Pix foi testado no sandbox do Asaas. Para o split real, é preciso criar subcontas no sandbox e cadastrar o `walletId` delas nas ONGs.
 - O HTTPS está preparado (veja `docs/HTTPS.md`), mas a execução padrão pelo `artisan serve` é HTTP.
