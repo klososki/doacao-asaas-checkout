@@ -1,0 +1,260 @@
+{
+  "info": {
+    "name": "Checkout Laravel",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "pedidoId",
+      "value": ""
+    },
+    {
+      "key": "idExterno",
+      "value": ""
+    },
+    {
+      "key": "total",
+      "value": ""
+    },
+    {
+      "key": "webhookToken",
+      "value": "COLE_O_PAYMENT_WEBHOOK_TOKEN_DO_ENV"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Listar produtos",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/produtos"
+      }
+    },
+    {
+      "name": "2. Cotação (preço adulterado é ignorado)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pedidos/cotacao",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"itens\":[{\"produto_id\":1,\"quantidade\":2,\"preco_centavos\":1}]}"
+        }
+      }
+    },
+    {
+      "name": "3. Criar pedido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const r = pm.response.json();",
+              "pm.collectionVariables.set('pedidoId', r.id);",
+              "pm.collectionVariables.set('total', r.total_centavos);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pedidos",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"comprador\":\"Cliente Teste\",\"email\":\"cliente@exemplo.com\",\"itens\":[{\"produto_id\":1,\"quantidade\":2}]}"
+        }
+      }
+    },
+    {
+      "name": "4. Iniciar checkout Pix",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('idExterno', pm.response.json().pagamento.id_externo);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/checkout",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"metodo\":\"pix\",\"cpf\":\"529.982.247-25\"}"
+        }
+      }
+    },
+    {
+      "name": "5. Consultar pedido",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}"
+      }
+    },
+    {
+      "name": "6. Webhook sem token (espera 401)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/webhooks/simulated",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"evt_invasor\",\"event\":\"SIMULATED_APPROVED\",\"status\":\"approved\",\"payment\":{\"id\":\"{{idExterno}}\",\"value\":{{total}}}}"
+        }
+      }
+    },
+    {
+      "name": "7. Webhook válido (envie 2x para ver duplicado: true)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/api/webhooks/simulated",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "x-simulator-token",
+            "value": "{{webhookToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"id\":\"evt_postman_{{pedidoId}}\",\"event\":\"SIMULATED_APPROVED\",\"status\":\"approved\",\"payment\":{\"id\":\"{{idExterno}}\",\"value\":{{total}}}}"
+        }
+      }
+    },
+    {
+      "name": "8. Sincronizar com o provedor",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/pedidos/{{pedidoId}}/sincronizar"
+      }
+    },
+    {
+      "name": "9. Buscar produtos (com foto)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/produtos?busca=caneca"
+      }
+    },
+    {
+      "name": "10. Listar ONGs",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/ongs"
+      }
+    },
+    {
+      "name": "11. Criar doação (depois use o passo 4 com o id)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/doacoes",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ong_id\": 1,\n  \"valor_centavos\": 2500,\n  \"doador\": \"Ana Teste\",\n  \"email\": \"ana@exemplo.com\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('pedidoId', pm.response.json().id);"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

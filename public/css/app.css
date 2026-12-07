@@ -1,0 +1,32 @@
+:root { --brand: #26364a; }
+body { background: #f5f7fa; color: #202936; }
+.navbar-brand { font-weight: 700; letter-spacing: .02em; }
+
+.busca { position: relative; width: 100%; max-width: 360px; }
+.busca-resultados { position: absolute; top: 100%; left: 0; right: 0; z-index: 1050; margin-top: 2px; box-shadow: 0 6px 16px rgba(0, 0, 0, .15); }
+.busca-resultados img { width: 48px; height: 36px; object-fit: cover; border-radius: 4px; }
+
+.product-card { border: 0; box-shadow: 0 4px 18px rgba(20, 35, 55, .06); }
+.product-card .card-img-top { aspect-ratio: 4 / 3; object-fit: cover; height: auto; }
+.price { font-size: 1.25rem; font-weight: 700; color: var(--brand); }
+.qtd { width: 5rem; flex: none; }
+.thumb { width: 64px; height: 48px; object-fit: cover; border-radius: 4px; flex: none; }
+
+.checkout-form { padding: 1.5rem; background: #fff; border-radius: .75rem; }
+.cart-qty { min-width: 250px; }
+.cart-qty input { width: 4.5rem; flex: none; }
+.pix-qr { max-width: 100%; height: auto; }
+.w-40 { width: 40%; }
+
+progress.meta { width: 100%; height: 8px; }
+
+.cenario[data-estado="ok"] .estado { background: #198754 !important; color: #fff !important; }
+.cenario[data-estado="falha"] .estado { background: #dc3545 !important; color: #fff !important; }
+.cenario[data-estado="pulado"] .estado { background: #6c757d !important; color: #fff !important; }
+.passos .falha { color: #dc3545; font-weight: 600; }
+.passos .ms { color: #6c757d; margin-left: .25rem; }
+
+.log { max-height: 420px; overflow: auto; background: #1e1e1e; color: #ddd; padding: .75rem; border-radius: .5rem; font-size: .8rem; white-space: pre-wrap; }
+.log .info { color: #6cb6ff; }
+.log .warning, .log .notice { color: #e3b341; }
+.log .error, .log .critical { color: #ff7b72; }
