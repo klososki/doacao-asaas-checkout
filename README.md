@@ -81,7 +81,7 @@ Fora de produção, a barra de navegação tem o menu "Ferramentas":
 
 As duas primeiras abrem em outra aba. Com `APP_ENV=production` essas páginas não existem.
 
-## Repasse para as ONGs
+## Criação & Funcionamento de Como é Feito a Doação
 
 Cada ONG tem um `asaas_wallet_id`, o identificador da carteira dela no Asaas. Quando a doação é criada, a cobrança vai com um split: o Asaas recebe o pagamento e já transfere a parte da ONG para essa carteira. O dinheiro não passa pela conta da plataforma.
 
