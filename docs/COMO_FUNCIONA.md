@@ -228,7 +228,7 @@ Se um webhook se perder, a tela da doação consulta o provedor periodicamente e
 - **Painel de logs (`/dev/logs`):** ambiente, doações e pedidos, webhooks, histórico de status e o `laravel.log`, atualizados a cada 3 segundos.
 - **Verificação do Pix:** `PixPayload` lê o código no formato EMV, confere o domínio `br.gov.bcb.pix` e recalcula o CRC16-CCITT. Assim a tela sabe se o Pix é falso (simulador), real (API) ou adulterado.
 
-## 09. Como demonstrar
+## 9. Como demonstrar
 
 1. Na página inicial, escolha uma ONG e faça uma doação por Pix.
 2. Mostre a carteira do repasse e o Pix falso (simulador) na tela da doação.
